@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A.S. Graphic Design & Printing Press</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f2f2f2;
+      color: #333;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #000;
+      color: white;
+      text-align: center;
+      padding: 20px 0;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 28px;
+    }
+
+    .banner {
+      background: url('https://via.placeholder.com/900x300?text=A.S.+Graphic+Design+and+Printing+Press') no-repeat center;
+      background-size: cover;
+      height: 250px;
+      margin: 15px;
+      border-radius: 10px;
+    }
+
+    section {
+      background: white;
+      padding: 20px;
+      margin: 20px auto;
+      width: 90%;
+      max-width: 800px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      color: #111;
+      text-align: center;
+    }
+
+    .services ul {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .services li {
+      background: #f9f9f9;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      margin: 8px;
+      padding: 10px 15px;
+      width: 40%;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .templates img {
+      width: 100%;
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+
+    form {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+    }
+
+    button {
+      width: 100%;
+      background: #000;
+      color: white;
+      padding: 12px;
+      font-size: 16px;
+      margin-top: 15px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #333;
+    }
+
+    footer {
+      background: #000;
+      color: white;
+      text-align: center;
+      padding: 10px 0;
+      font-size: 14px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <h1>A.S. Graphic Design & Printing Press</h1>
+    <p>📍 Techiman, Ghana | ☎ 0538643577</p>
+  </header>
+
+  <!-- PART 1: DESIGN SHOWCASE -->
+  <div class="banner"></div>
+
+  <section class="services">
+    <h2>Our Design & Printing Services</h2>
+    <ul>
+      <li>🎨 Flyers & Posters</li>
+      <li>📜 Banners & Large Format Prints</li>
+      <li>👕 T-shirt & Mug Printing</li>
+      <li>📦 Packaging & Stickers</li>
+      <li>💻 Logo & Branding Design</li>
+      <li>🪧 Sign Boards & Business Cards</li>
+    </ul>
+  </section>
+
+  <section class="templates">
+    <h2>Sample Work Templates</h2>
+    <p>Here are a few design templates and project samples from A.S. Graphic Design:</p>
+    <img src="https://via.placeholder.com/800x400?text=Flyer+Design+Sample" alt="Flyer Sample">
+    <img src="https://via.placeholder.com/800x400?text=Poster+Design+Sample" alt="Poster Sample">
+    <img src="https://via.placeholder.com/800x400?text=Large+Format+Banner" alt="Banner Sample">
+  </section>
+
+  <!-- PART 2: CLIENT BOOKING FORM -->
+  <section>
+    <h2>Client Booking Form</h2>
+    <p>Fill out the form below to book a printing or graphic design job with us.</p>
+
+    <form onsubmit="sendToWhatsApp(event)">
+      <label for="name">Full Name:</label>
+      <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+
+      <label for="phone">Phone Number:</label>
+      <input type="tel" id="phone" name="phone" placeholder="e.g. 0538643577" required>
+
+      <label for="service">Select Service:</label>
+      <select id="service" name="service" required>
+        <option value="">-- Choose a service --</option>
+        <option value="Flyer / Poster">Flyer / Poster</option>
+        <option value="Banner / Large Format">Banner / Large Format</option>
+        <option value="T-shirt / Mug Printing">T-shirt / Mug Printing</option>
+        <option value="Packaging / Stickers">Packaging / Stickers</option>
+        <option value="Logo Design">Logo Design</option>
+        <option value="Sign Board">Sign Board</option>
+        <option value="Other">Other</option>
+      </select>
+
+      <label for="details">Project Details:</label>
+      <textarea id="details" name="details" rows="4" placeholder="Describe your design or printing work here..."></textarea>
+
+      <button type="submit">Send Booking via WhatsApp</button>
+    </form>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    &copy; 2025 A.S. Graphic Design & Printing Press | All Rights Reserved
+  </footer>
+
+  <!-- SCRIPT FOR WHATSAPP BOOKINGS -->
+  <script>
+    function sendToWhatsApp(event) {
+      event.preventDefault();
+      const name = document.getElementById("name").value;
+      const phone = document.getElementById("phone").value;
+      const service = document.getElementById("service").value;
+      const details = document.getElementById("details").value;
+
+      const message = `Hello A.S. Graphic Design!%0A%0A📋 *New Booking Details:*%0A👤 Name: ${name}%0A📞 Phone: ${phone}%0A💼 Service: ${service}%0A📝 Details: ${details}`;
+      const whatsappNumber = "233538643577"; // your WhatsApp number with country code
+      const url = `https://wa.me/${whatsappNumber}?text=${message}`;
+      window.open(url, "_blank");
+    }
+  </script>
+
+</body>
+</html>
